@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Player Pops — Official Mobile App</title>
+  <meta name="description" content="Download the official Player Pops mobile app for iOS and Android." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pp: {
+              bg:     '#0b0f17',
+              card:   '#151b26',
+              border: '#1f2937',
+              accent: '#00E5FF',
+              text:   '#f9fafb',
+              muted:  '#6b7280',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body { background-color: #0b0f17; }
+    .glow-btn {
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.35), 0 0 8px rgba(0, 229, 255, 0.6);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 48px rgba(0, 229, 255, 0.55), 0 0 16px rgba(0, 229, 255, 0.85);
+      transform: translateY(-1px);
+    }
+    .glow-btn:active { transform: translateY(0); }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.6; transform: scale(0.85); }
+    }
+    .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-pp-bg text-pp-text antialiased min-h-screen flex flex-col">
+
+  <main class="flex-1 flex items-center justify-center px-5 py-10">
+    <div class="w-full max-w-md fade-in">
+
+      <!-- ============================================ -->
+      <!-- HERO CARD                                    -->
+      <!-- ============================================ -->
+      <div class="bg-pp-card border border-pp-border rounded-3xl p-6 shadow-2xl">
+
+        <!-- Centered Top Logo -->
+        <img
+          src="/ppops-icon.png"
+          alt="Player Pops"
+          style="width: 110px; height: 110px; border-radius: 24px; margin: 0 auto 16px; display: block; box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);"
+        />
+
+        <!-- Title + Badge -->
+        <h1 class="text-center text-3xl font-extrabold tracking-tight">
+          Player<span style="color: #00E5FF">Pops</span>
+        </h1>
+        <div class="flex items-center justify-center mt-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 bg-pp-bg border border-pp-accent/60 rounded-full px-3 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-pp-accent pulse-dot"></span>
+            <span class="text-[10px] font-extrabold text-pp-accent tracking-widest uppercase">
+              Official Mobile App
+            </span>
+          </span>
+        </div>
+
+        <!-- Feature Highlights -->
+        <div class="space-y-2 mb-7">
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <span class="text-base">🏀</span>
+            <span class="text-xs font-bold text-pp-text">Live NBA &amp; NFL Player Props</span>
+          </div>
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <span class="text-base">🏆</span>
+            <span class="text-xs font-bold text-pp-text">Daily Tournaments</span>
+          </div>
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <span class="text-base">🎯</span>
+            <span class="text-xs font-bold text-pp-text">2-Step &amp; 3-Step Challenges</span>
+          </div>
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <span class="text-base">⚡</span>
+            <span class="text-xs font-bold text-pp-text">Instant $PP Account Sync</span>
+          </div>
+        </div>
+
+        <!-- Android Download Button -->
+        <a
+          href="https://wf-artifacts.eascdn.net/builds/internal-st/ea8e2de1-2e61-45d2-bc44-334c3a30c517/8a29be02-a5e7-451c-829f-37f33b023fed/01a223ea-20c4-722e-a099-d5d99e58f2c8/application-8a29be02-a5e7-451c-829f-37f33b023fed.apk?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=75d871a1a44e598975dd84fa2341c9b0%2F20261128%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261128T211338Z&X-Amz-Expires=900&X-Amz-Signature=8c72ecfbc440a286012a24e80f36ea6d2c81a4d5ecd9afd19da91b4859d26b18&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+          download
+          class="glow-btn block w-full bg-pp-accent text-pp-bg text-center font-extrabold text-base rounded-2xl py-4 tracking-tight"
+        >
+          ↓ Download Now
+        </a>
+
+        <!-- Tappable File Card -->
+        <a
+          href="YOUR_EXPO_APK_LINK_HERE"
+          download
+          class="mt-3 flex items-center justify-between bg-pp-bg border border-pp-border rounded-xl px-4 py-3 hover:border-pp-accent/60 transition"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-xl">📦</span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-pp-text truncate">player-pops.apk</p>
+              <p class="text-[10px] font-semibold text-pp-muted mt-0.5">Android 8.0+</p>
+            </div>
+          </div>
+          <span class="text-pp-accent text-xs font-extrabold shrink-0 ml-3">GET</span>
+        </a>
+
+        <!-- Install Hint -->
+        <p class="text-[10px] text-pp-muted text-center mt-3 leading-relaxed">
+          Tap Download → Open player-pops.apk → Allow from this source
+        </p>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 my-6">
+          <div class="flex-1 h-px bg-pp-border"></div>
+          <span class="text-[9px] font-extrabold tracking-widest uppercase text-pp-muted">or</span>
+          <div class="flex-1 h-px bg-pp-border"></div>
+        </div>
+
+        <!-- iOS Card -->
+        <div class="bg-pp-bg border border-pp-border rounded-xl px-4 py-4">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-extrabold text-pp-text">iPhone / iOS</p>
+              <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
+                iOS App Store &amp; TestFlight coming soon
+              </p>
+            </div>
+            <span class="text-[9px] font-extrabold tracking-widest uppercase text-pp-muted border border-pp-border rounded-full px-2 py-1 shrink-0">
+              Soon
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================ -->
+  <!-- FOOTER                                       -->
+  <!-- ============================================ -->
+  <footer class="border-t border-pp-border py-5 text-center px-4">
+    <p class="text-pp-muted text-[10px] font-semibold leading-relaxed">
+      © Player Pops · 18+ · Support:
+      <a href="mailto:support@playerpopsapp.com" class="text-pp-accent underline">
+        support@playerpopsapp.com
+      </a>
+    </p>
+  </footer>
+
+</body>
+</html>
