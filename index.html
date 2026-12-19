@@ -33,6 +33,10 @@
   <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <!-- Ionicons (same icon family as the mobile app) -->
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
   <style>
     html, body { background-color: #0b0f17; scroll-behavior: smooth; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -47,6 +51,7 @@
     .legal-body li { margin-bottom: 0.35rem; }
     .legal-body strong { color: #e5e7eb; font-weight: 700; }
     .legal-body a { color: #22d3ee; text-decoration: underline; }
+    ion-icon { display: inline-block; vertical-align: middle; }
   </style>
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen">
@@ -113,7 +118,9 @@
     <header class="sticky top-0 z-20 bg-pp-bg/95 backdrop-blur border-b border-pp-border">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h1 class="text-lg font-extrabold leading-tight">Player Pops</h1>
+          <h1 class="text-lg font-extrabold leading-tight">
+            <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
+          </h1>
           <p id="headerEmail" class="text-pp-muted text-[11px] truncate">—</p>
         </div>
 
@@ -167,7 +174,6 @@
         <!-- Refill Packs -->
         <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Refill Packs</h2>
-          <p class="text-pp-muted text-[11px]">100 $PP ≈ $1</p>
         </div>
         <p class="text-pp-muted text-[10px] mb-3 leading-snug">
           $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
@@ -674,19 +680,19 @@
     const TOURNAMENT_PACKS = [
       { id: 'tourney_nfl_15', sport: 'NFL', priceCents: 1500,
         entryValue: 1000, bonus: 500, label: '$15',
-        color: '#a78bfa', emoji: '🏈' },
+        color: '#a78bfa', icon: 'american-football' },
       { id: 'tourney_nba_15', sport: 'NBA', priceCents: 1500,
         entryValue: 1000, bonus: 500, label: '$15',
-        color: '#22d3ee', emoji: '🏀' },
+        color: '#22d3ee', icon: 'basketball' },
     ];
 
     const CHALLENGE_PACKS = [
       { id: 'challenge_2step_25', type: '2-STEP', priceCents: 2500,
         entryValue: 2500, bonus: 0, label: '$25',
-        color: '#22d3ee', emoji: '🎯', desc: '2-Step Challenge' },
+        color: '#22d3ee', icon: 'disc', desc: '2-Step Challenge' },
       { id: 'challenge_3step_20', type: '3-STEP', priceCents: 2000,
         entryValue: 2000, bonus: 0, label: '$20',
-        color: '#a78bfa', emoji: '🏆', desc: '3-Step Challenge' },
+        color: '#a78bfa', icon: 'trophy', desc: '3-Step Challenge' },
     ];
 
     // ============================================================
@@ -883,12 +889,14 @@
         const borderStyle = (isTournament || isChallenge)
           ? `style="border-color:${accent}40"` : '';
 
+        const iconHtml = p.icon
+          ? `<ion-icon name="${p.icon}" style="color:${accent}; font-size:14px; margin-right:4px"></ion-icon>`
+          : '';
+
         const header = isTournament
-          ? `<p class="text-xs font-bold" style="color:${accent}">
-               <span class="mr-1">${p.emoji}</span>${p.sport} · ${p.label}</p>`
+          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${iconHtml}${p.sport} · ${p.label}</p>`
           : isChallenge
-          ? `<p class="text-xs font-bold" style="color:${accent}">
-               <span class="mr-1">${p.emoji}</span>${p.desc}</p>`
+          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${iconHtml}${p.desc}</p>`
           : `<p class="text-pp-muted text-xs font-bold">${p.label}</p>`;
 
         const subline = isTournament
