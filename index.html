@@ -165,24 +165,33 @@
         </div>
 
         <!-- Refill Packs -->
-        <div class="flex items-baseline justify-between mb-3">
+        <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Refill Packs</h2>
-          <p class="text-pp-muted text-[11px]">100 $PP = $1</p>
+          <p class="text-pp-muted text-[11px]">100 $PP ≈ $1</p>
         </div>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
+          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
+        </p>
         <div id="refillPacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
         <!-- Tournament Packs -->
-        <div class="flex items-baseline justify-between mb-3">
+        <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Tournament Packs</h2>
           <p class="text-pp-muted text-[11px]">Entry + bonus</p>
         </div>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
+          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
+        </p>
         <div id="tournamentPacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
         <!-- Phase Challenges -->
-        <div class="flex items-baseline justify-between mb-3">
+        <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Phase Challenges</h2>
           <p class="text-pp-muted text-[11px]">2-Step &amp; 3-Step</p>
         </div>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
+          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
+        </p>
         <div id="challengePacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
         <!-- Recent purchases -->
@@ -199,7 +208,8 @@
           <p class="text-pp-muted text-[11px] leading-relaxed">
             Pop Points ($PP) are virtual entertainment credits used only within
             Player Pops. They have no cash value, are non-transferable, and
-            cannot be redeemed for money. All purchases are final and
+            cannot be redeemed for money. $PP are non-redeemable play points ·
+            100 $PP ≈ $1 comparison for scale. All purchases are final and
             non-refundable except where required by law. $PP do not constitute
             gambling or wagering. Player Pops is a skill-based contest
             platform. See our
@@ -852,7 +862,7 @@
             <p class="text-sm font-semibold truncate">${escapeHtml(r.item_name || 'Purchase')}</p>
             <p class="text-pp-muted text-[11px] mt-0.5">${dollarsCents(r.price_cents)} · ${escapeHtml(r.status)}</p>
           </div>
-          <p class="text-emerald-400 text-sm font-extrabold ml-3">+${pts(r.pop_points_granted)}</p>
+          <p class="text-emerald-400 text-sm font-extrabold ml-3">+${pts(r.pop_points_granted)} $PP</p>
         </div>
       `).join('');
       recentPurchasesEl.classList.remove('hidden');
@@ -882,13 +892,13 @@
           : `<p class="text-pp-muted text-xs font-bold">${p.label}</p>`;
 
         const subline = isTournament
-          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} entry · +${pts(p.bonus)} bonus</p>`
+          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} $PP entry · +${pts(p.bonus)} $PP bonus</p>`
           : isChallenge
           ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} $PP entry</p>`
           : '';
 
         const bonusBadge = (!isTournament && !isChallenge && p.bonus > 0)
-          ? `<span class="inline-block mt-1.5 text-[10px] font-extrabold text-emerald-400 bg-emerald-400/10 border border-emerald-400 rounded-full px-2 py-0.5">+${pts(p.bonus)} BONUS</span>`
+          ? `<span class="inline-block mt-1.5 text-[10px] font-extrabold text-emerald-400 bg-emerald-400/10 border border-emerald-400 rounded-full px-2 py-0.5">+${pts(p.bonus)} $PP BONUS</span>`
           : '';
 
         const btnStyle = (isTournament || isChallenge)
@@ -899,7 +909,7 @@
           <div class="flex flex-col bg-pp-card border border-pp-border rounded-xl p-3.5" ${borderStyle}>
             <div class="flex-1">
               ${header}
-              <p class="text-xl font-extrabold mt-1">${pts(total)} pts</p>
+              <p class="text-xl font-extrabold mt-1">${pts(total)} $PP</p>
               ${subline}
               ${bonusBadge}
               <p class="text-pp-muted text-[10px] mt-1.5">${dollarsCents(p.priceCents)} USD</p>
