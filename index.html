@@ -639,6 +639,10 @@
 
     const POINTS_PER_DOLLAR = 100;
 
+    // Official league logos (same URLs the mobile app uses)
+    const NBA_LOGO_URI = 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png';
+    const NFL_LOGO_URI = 'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png';
+
     // ------------------------------------------------------------
     // Stripe Payment Links — replace each placeholder with your
     // real Payment Link URL. Click-time appends ?client_reference_id
@@ -680,10 +684,10 @@
     const TOURNAMENT_PACKS = [
       { id: 'tourney_nfl_15', sport: 'NFL', priceCents: 1500,
         entryValue: 1000, bonus: 500, label: '$15',
-        color: '#a78bfa', icon: 'american-football' },
+        color: '#a78bfa', logoUrl: NFL_LOGO_URI },
       { id: 'tourney_nba_15', sport: 'NBA', priceCents: 1500,
         entryValue: 1000, bonus: 500, label: '$15',
-        color: '#22d3ee', icon: 'basketball' },
+        color: '#22d3ee', logoUrl: NBA_LOGO_URI },
     ];
 
     const CHALLENGE_PACKS = [
@@ -868,7 +872,7 @@
             <p class="text-sm font-semibold truncate">${escapeHtml(r.item_name || 'Purchase')}</p>
             <p class="text-pp-muted text-[11px] mt-0.5">${dollarsCents(r.price_cents)} · ${escapeHtml(r.status)}</p>
           </div>
-          <p class="text-emerald-400 text-sm font-extrabold ml-3">+${pts(r.pop_points_granted)} $PP</p>
+          <p class="text-emerald-400 text-sm font-extrabold ml-3">+${pts(r.pop_points_granted)} Pop Points</p>
         </div>
       `).join('');
       recentPurchasesEl.classList.remove('hidden');
@@ -889,20 +893,23 @@
         const borderStyle = (isTournament || isChallenge)
           ? `style="border-color:${accent}40"` : '';
 
-        const iconHtml = p.icon
+        // Logo / icon for the header line
+        const logoHtml = p.logoUrl
+          ? `<img src="${p.logoUrl}" alt="${p.sport}" style="width:20px; height:20px; object-fit:contain; margin-right:6px" />`
+          : p.icon
           ? `<ion-icon name="${p.icon}" style="color:${accent}; font-size:14px; margin-right:4px"></ion-icon>`
           : '';
 
         const header = isTournament
-          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${iconHtml}${p.sport} · ${p.label}</p>`
+          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${logoHtml}${p.sport} · ${p.label}</p>`
           : isChallenge
-          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${iconHtml}${p.desc}</p>`
+          ? `<p class="text-xs font-bold inline-flex items-center" style="color:${accent}">${logoHtml}${p.desc}</p>`
           : `<p class="text-pp-muted text-xs font-bold">${p.label}</p>`;
 
         const subline = isTournament
-          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} $PP entry · +${pts(p.bonus)} $PP bonus</p>`
+          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} Pop Points entry · +${pts(p.bonus)} bonus</p>`
           : isChallenge
-          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} $PP entry</p>`
+          ? `<p class="text-pp-muted text-[11px] mt-1">${pts(p.entryValue)} Pop Points entry</p>`
           : '';
 
         const bonusBadge = (!isTournament && !isChallenge && p.bonus > 0)
@@ -917,7 +924,7 @@
           <div class="flex flex-col bg-pp-card border border-pp-border rounded-xl p-3.5" ${borderStyle}>
             <div class="flex-1">
               ${header}
-              <p class="text-xl font-extrabold mt-1">${pts(total)} $PP</p>
+              <p class="text-lg font-extrabold mt-1 leading-tight">${pts(total)} Pop Points <span class="text-pp-accent">($PP)</span></p>
               ${subline}
               ${bonusBadge}
               <p class="text-pp-muted text-[10px] mt-1.5">${dollarsCents(p.priceCents)} USD</p>
@@ -968,7 +975,7 @@
         : item.base + item.bonus;
 
       const ok = window.confirm(
-        `Purchase ${item.label} → ${pts(pointsGranted)} $PP?\n\n` +
+        `Purchase ${item.label} → ${pts(pointsGranted)} Pop Points ($PP)?\n\n` +
         `You'll be redirected to Stripe to complete payment.`
       );
       if (!ok) return;
