@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Pops — Privacy Policy</title>
+  <meta name="description" content="Player Pops Privacy Policy." />
+  <link rel="icon" type="image/png" href="/ppops-icon.png" />
+  <link rel="apple-touch-icon" href="/ppops-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pp: {
+              bg: '#0b0f17', card: '#151b26', border: '#1f2937',
+              accent: '#22d3ee', accent2: '#a78bfa',
+              text: '#f9fafb', muted: '#6b7280',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { background-color: #0b0f17; }
+    .legal-body h3 { color: #f9fafb; font-weight: 800; font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .legal-body h4 { color: #e5e7eb; font-weight: 700; font-size: 0.85rem; margin-top: 1rem; margin-bottom: 0.35rem; }
+    .legal-body p { color: #9ca3af; font-size: 0.85rem; line-height: 1.65; margin-bottom: 0.75rem; }
+    .legal-body ul { color: #9ca3af; font-size: 0.85rem; line-height: 1.65; margin-bottom: 0.75rem; padding-left: 1.25rem; list-style: disc; }
+    .legal-body li { margin-bottom: 0.35rem; }
+    .legal-body strong { color: #e5e7eb; font-weight: 700; }
+    .legal-body a { color: #22d3ee; text-decoration: underline; }
+  </style>
+</head>
+<body class="bg-pp-bg text-pp-text antialiased min-h-screen">
+
+  <header class="border-b border-pp-border">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-lg font-extrabold leading-tight">
+        <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
+      </a>
+      <nav class="flex gap-3 text-xs font-bold">
+        <a href="/terms"   class="px-3 py-1.5 rounded-lg text-pp-muted hover:text-pp-accent">Terms</a>
+        <a href="/privacy" class="px-3 py-1.5 rounded-lg bg-pp-accent/20 text-pp-accent border border-pp-accent">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 legal-body">
+    <h1 class="text-2xl font-extrabold text-pp-text mb-2">Privacy Policy</h1>
+    <p class="text-pp-muted text-xs mb-4">Last updated: November 2025</p>
+
+    <p>
+      Player Pops ("we", "us", "our") is committed to protecting your
+      privacy. This policy explains what information we collect, how we
+      use it, and the choices you have. By using the Service, you agree to
+      the practices described here.
+    </p>
+
+    <h3>1. Information We Collect</h3>
+    <h4>Account information</h4>
+    <p>
+      When you create an account, we collect your <strong>email
+      address</strong> and a securely hashed password. Passwords are
+      never stored in plain text; authentication is handled by Supabase
+      Auth using industry-standard hashing.
+    </p>
+
+    <h4>State location for eligibility verification</h4>
+    <p>
+      Because Player Pops contests are not available in certain states
+      (WA, MT, ID, NV, LA, HI), we verify your state of residence when you
+      enter a tournament, purchase a pack, or start a challenge. This
+      verification uses:
+    </p>
+    <ul>
+      <li>
+        <strong>Device geolocation</strong> — with your permission, we
+        reverse-geocode your coarse location to a US state. We do not
+        store precise coordinates.
+      </li>
+      <li>
+        <strong>IP-based lookup</strong> — if device geolocation is
+        unavailable or denied, we query a third-party IP geolocation
+        service to determine your approximate state.
+      </li>
+    </ul>
+    <p>
+      Only the resulting two-letter state code is retained for
+      eligibility audit purposes. Precise GPS coordinates are discarded
+      immediately after lookup.
+    </p>
+
+    <h4>Activity and transaction data</h4>
+    <p>
+      We maintain a ledger of your activity to operate the Service,
+      including Pop Points balance, wagers placed, tournament entries,
+      challenge progress, store purchases, and referral events. This
+      data is retained as part of your account history and is used to
+      settle contests, prevent fraud, and comply with applicable law.
+    </p>
+
+    <h4>Purchase data</h4>
+    <p>
+      When you purchase Pop Points through the mobile app (Apple In-App
+      Purchase or Google Play Billing) or this webstore (Stripe), we
+      receive a transaction record from the payment processor containing
+      the product purchased, the price, and a unique transaction ID. We
+      do not receive or store your full payment card details — those are
+      handled entirely by Apple, Google, or Stripe.
+    </p>
+
+    <h3>2. How We Use Your Information</h3>
+    <ul>
+      <li>To authenticate you and secure your account;</li>
+      <li>To verify state eligibility before paid participation;</li>
+      <li>To process purchases and credit Pop Points;</li>
+      <li>To settle contests and maintain an accurate ledger;</li>
+      <li>To detect and prevent fraud, abuse, and collusion;</li>
+      <li>To provide customer support; and</li>
+      <li>To comply with legal and regulatory obligations.</li>
+    </ul>
+
+    <h3>3. Sharing of Information</h3>
+    <p>
+      We do not sell your personal information. We share information only
+      with the service providers necessary to operate Player Pops:
+    </p>
+    <ul>
+      <li><strong>Supabase</strong> — authentication and database hosting;</li>
+      <li><strong>Apple Inc. / Google LLC</strong> — in-app purchases on the respective platforms;</li>
+      <li><strong>Stripe, Inc.</strong> — payment processing for webstore purchases;</li>
+      <li><strong>IP geolocation providers</strong> — state-level eligibility checks; and</li>
+      <li><strong>Law enforcement or regulators</strong> — only when required by law or to protect the rights and safety of users.</li>
+    </ul>
+
+    <h3>4. Data Retention</h3>
+    <p>
+      We retain your account and activity data for as long as your account
+      is active, plus a reasonable period afterward for legal, tax, and
+      fraud-prevention purposes. When you delete your account, we
+      permanently delete your profile, email, ledger, wagers, entries,
+      challenges, and store-purchase history from our production systems,
+      except where retention is legally required (for example, payment
+      records that must be kept for tax purposes).
+    </p>
+
+    <h3>5. Account Deletion</h3>
+    <p>
+      You may delete your account at any time from the mobile app by
+      navigating to <strong>Profile → Delete Account</strong>. You will be
+      asked to confirm twice. Upon confirmation:
+    </p>
+    <ul>
+      <li>Your profile, email, and hashed password are removed;</li>
+      <li>Your Pop Points balance and entire ledger history are deleted;</li>
+      <li>All wagers, tournament entries, and challenges are deleted;</li>
+      <li>All store-purchase records linked to your account are deleted; and</li>
+      <li>Any active referral relationships you are part of are severed.</li>
+    </ul>
+    <p>
+      Deletion is permanent and cannot be undone. Unspent $PP are
+      forfeited at deletion. If you have trouble deleting your account,
+      email
+      <a href="mailto:support@playerpopsapp.com">support@playerpopsapp.com</a>
+      and we will complete the deletion within 30 days.
+    </p>
+
+    <h3>6. Your Rights</h3>
+    <p>
+      Depending on your jurisdiction, you may have the right to access,
+      correct, export, or delete your personal information, or to object
+      to certain processing. To exercise these rights, contact us at
+      <a href="mailto:support@playerpopsapp.com">support@playerpopsapp.com</a>.
+    </p>
+
+    <h3>7. Children</h3>
+    <p>
+      Player Pops is not intended for anyone under 18. We do not
+      knowingly collect personal information from children. If we learn
+      that we have collected such information, we will delete it
+      promptly.
+    </p>
+
+    <h3>8. Security</h3>
+    <p>
+      We use industry-standard safeguards including encrypted
+      connections (TLS), hashed passwords, row-level security on our
+      database, and least-privilege access controls. No system is
+      perfectly secure; you use the Service at your own risk.
+    </p>
+
+    <h3>9. Changes to This Policy</h3>
+    <p>
+      We may update this Privacy Policy from time to time. Material
+      changes will be announced in the Service or by email. Continued use
+      constitutes acceptance.
+    </p>
+
+    <h3>10. Contact</h3>
+    <p>
+      Questions about privacy? Contact us at
+      <a href="mailto:support@playerpopsapp.com">support@playerpopsapp.com</a>.
+    </p>
+  </main>
+
+  <footer class="border-t border-pp-border py-4 text-center text-pp-muted text-[10px] mt-10">
+    © Player Pops · Play responsibly · 18+ · Support: support@playerpopsapp.com
+  </footer>
+</body>
+</html>
