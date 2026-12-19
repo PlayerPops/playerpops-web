@@ -36,16 +36,22 @@
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen">
 
-  <header class="border-b border-pp-border">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="text-lg font-extrabold leading-tight">
-        <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
-      </a>
-      <nav class="flex gap-3 text-xs font-bold">
-        <a href="/terms"   class="px-3 py-1.5 rounded-lg text-pp-muted hover:text-pp-accent">Terms</a>
-        <a href="/privacy" class="px-3 py-1.5 rounded-lg bg-pp-accent/20 text-pp-accent border border-pp-accent">Privacy</a>
-      </nav>
+  <!-- Matching header -->
+  <header class="sticky top-0 z-20 bg-pp-bg/95 backdrop-blur border-b border-pp-border">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-lg font-extrabold leading-tight">
+          <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
+        </h1>
+      </div>
     </div>
+    <nav class="max-w-3xl mx-auto px-4 pb-2">
+      <div class="flex gap-1 overflow-x-auto">
+        <a href="/"         class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold text-pp-muted hover:text-pp-accent transition">Store</a>
+        <a href="/terms"    class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold text-pp-muted hover:text-pp-accent transition">Terms &amp; Contest Rules</a>
+        <a href="/privacy"  class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-pp-accent/20 text-pp-accent border border-pp-accent transition">Privacy Policy</a>
+      </div>
+    </nav>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 py-6 legal-body">
@@ -207,7 +213,7 @@
   </main>
 
   <footer class="border-t border-pp-border py-4 text-center text-pp-muted text-[10px] mt-10">
-    © Player Pops · Play responsibly · 18+ · Support: support@playerpopsapp.com
+    © Player Pops · Play responsibly · 18+ · Support: support@playerpopsapp.com · Apple Inc. and Google LLC are not sponsors of Player Pops contests
   </footer>
 </body>
 </html>
