@@ -6,7 +6,7 @@
   <meta name="description" content="Player Pops companion webstore — buy Pop Points, manage your account, and read our policies." />
   <title>Player Pops — Companion Webstore</title>
   <link rel="icon" type="image/png" href="/ppops-icon.png" />
-  <link rel="apple=touch=icon" href="/ppops-icon.png" />
+  <link rel="apple-touch-icon" href="/ppops-icon.png" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,7 +33,7 @@
   <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Ionicons (same icon family as the mobile app) -->
+  <!-- Ionicons -->
   <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
 
@@ -45,6 +45,57 @@
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     ion-icon { display: inline-block; vertical-align: middle; }
+
+    /* Profile dropdown */
+    .profile-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px) scale(0.97);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+      pointer-events: none;
+    }
+    .profile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d5db;
+      transition: background 0.12s, color 0.12s;
+      text-align: left;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .profile-menu-item:hover {
+      background: rgba(34, 211, 238, 0.08);
+      color: #f9fafb;
+    }
+    .profile-menu-item.danger:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+    }
+    .profile-menu-item ion-icon {
+      font-size: 16px;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+    .profile-menu-item.danger ion-icon {
+      color: #ef4444;
+    }
+    .profile-menu-divider {
+      height: 1px;
+      background: #1f2937;
+      margin: 4px 0;
+    }
   </style>
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen">
@@ -58,45 +109,23 @@
       <p id="authSubtitle" class="text-center text-pp-muted text-sm mt-1 mb-6">Welcome back</p>
 
       <form id="authForm" class="space-y-3">
-        <input
-          id="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder="Email"
-          class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted focus:outline-none focus:border-pp-accent"
-        />
-        <input
-          id="password"
-          type="password"
-          required
-          autocomplete="current-password"
-          placeholder="Password"
-          class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted focus:outline-none focus:border-pp-accent"
-        />
+        <input id="email" type="email" required autocomplete="email" placeholder="Email"
+          class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted focus:outline-none focus:border-pp-accent" />
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Password"
+          class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted focus:outline-none focus:border-pp-accent" />
         <div id="referralWrap" class="hidden">
-          <input
-            id="referral"
-            type="text"
-            placeholder="Referral code (optional)"
-            class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted uppercase focus:outline-none focus:border-pp-accent"
-          />
+          <input id="referral" type="text" placeholder="Referral code (optional)"
+            class="w-full bg-pp-bg border border-pp-border rounded-xl px-4 py-3 text-sm placeholder-pp-muted uppercase focus:outline-none focus:border-pp-accent" />
         </div>
-        <button
-          id="authBtn"
-          type="submit"
-          class="w-full bg-pp-accent text-pp-bg font-extrabold rounded-xl py-3.5 text-sm transition hover:opacity-90 disabled:opacity-60"
-        >
+        <button id="authBtn" type="submit"
+          class="w-full bg-pp-accent text-pp-bg font-extrabold rounded-xl py-3.5 text-sm transition hover:opacity-90 disabled:opacity-60">
           Log In
         </button>
       </form>
 
       <p id="authError" class="hidden text-red-400 text-xs text-center mt-3"></p>
 
-      <button
-        id="toggleMode"
-        class="w-full text-center text-pp-accent text-xs font-semibold mt-5"
-      >
+      <button id="toggleMode" class="w-full text-center text-pp-accent text-xs font-semibold mt-5">
         Don't have an account? Sign up
       </button>
 
@@ -123,30 +152,76 @@
           <p id="headerEmail" class="text-pp-muted text-[11px] truncate">—</p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button
-            id="balancePill"
+        <div class="flex items-center gap-2 relative">
+          <!-- Balance pill (still visible, quick store access) -->
+          <button id="balancePill"
             class="flex items-center gap-1.5 bg-pp-card border border-pp-accent rounded-full px-3 py-1.5 hover:bg-pp-accent/10 transition"
-            title="Go to Store"
-          >
+            title="Go to Store">
             <span id="balanceValue" class="text-sm font-extrabold">0</span>
             <span class="text-pp-accent text-[11px] font-bold tracking-wide">$PP</span>
           </button>
 
-          <button
-            id="logoutBtn"
-            class="text-pp-muted text-xs font-semibold px-2 py-1 hover:text-red-400 transition"
-          >
-            Log out
+          <!-- Profile bubble -->
+          <button id="profileBubble"
+            class="w-9 h-9 rounded-full bg-pp-card border-2 border-pp-accent flex items-center justify-center overflow-hidden hover:opacity-90 transition focus:outline-none focus:ring-2 focus:ring-pp-accent/50"
+            aria-label="Account menu" aria-haspopup="true" aria-expanded="false">
+            <img id="bubbleAvatarImg" src="" alt="" class="w-full h-full object-cover hidden" />
+            <span id="bubbleAvatarInitial" class="text-pp-accent text-sm font-extrabold">?</span>
           </button>
+
+          <!-- Dropdown menu -->
+          <div id="profileMenu" class="profile-menu absolute right-0 top-full mt-2 w-64 bg-pp-card border border-pp-border rounded-xl shadow-xl z-50 overflow-hidden" role="menu">
+            <!-- User info header -->
+            <div class="px-4 py-3 border-b border-pp-border">
+              <p id="menuDisplayName" class="text-sm font-extrabold text-pp-text truncate">Player</p>
+              <p id="menuEmail" class="text-pp-muted text-[11px] truncate mt-0.5">—</p>
+            </div>
+
+            <!-- Menu items -->
+            <div class="py-1">
+              <a href="/download" class="profile-menu-item" role="menuitem">
+                <ion-icon name="download-outline"></ion-icon>
+                Download the App
+              </a>
+
+              <button id="menuEditAvatar" class="profile-menu-item" role="menuitem">
+                <ion-icon name="camera-outline"></ion-icon>
+                Edit Profile Picture
+              </button>
+
+              <button id="menuChangeEmail" class="profile-menu-item" role="menuitem">
+                <ion-icon name="mail-outline"></ion-icon>
+                Change Email
+              </button>
+
+              <button id="menuGoToApp" class="profile-menu-item" role="menuitem">
+                <ion-icon name="phone-portrait-outline"></ion-icon>
+                Go to the App
+              </button>
+            </div>
+
+            <div class="profile-menu-divider"></div>
+
+            <div class="py-1">
+              <button id="menuDeleteAccount" class="profile-menu-item danger" role="menuitem">
+                <ion-icon name="trash-outline"></ion-icon>
+                Delete Account
+              </button>
+
+              <button id="menuLogout" class="profile-menu-item" role="menuitem">
+                <ion-icon name="log-out-outline"></ion-icon>
+                Log Out
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Nav tabs: Store is in-page; Terms & Privacy are now real links -->
+      <!-- Nav tabs -->
       <nav class="max-w-3xl mx-auto px-4 pb-2">
         <div class="flex gap-1 overflow-x-auto">
           <button data-tab="store" class="navTab shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition">Store</button>
-          <a href="/terms"   class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold text-pp-muted hover:text-pp-accent transition">Terms &amp; Contest Rules</a>
+          <a href="/terms" class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold text-pp-muted hover:text-pp-accent transition">Terms &amp; Contest Rules</a>
           <a href="/privacy" class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold text-pp-muted hover:text-pp-accent transition">Privacy Policy</a>
         </div>
       </nav>
@@ -155,12 +230,8 @@
     <!-- Main content -->
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5">
 
-      <!-- ==================================================== -->
-      <!-- STORE TAB                                            -->
-      <!-- ==================================================== -->
+      <!-- STORE TAB -->
       <section id="tab-store" class="tabPanel fade-in">
-
-        <!-- Balance card -->
         <div class="bg-pp-card border border-pp-border rounded-2xl p-5 mb-6">
           <p class="text-pp-muted text-[10px] font-bold uppercase tracking-widest">Current balance</p>
           <p class="text-3xl font-extrabold mt-1">
@@ -170,57 +241,36 @@
           <p id="storeBalanceUSD" class="text-pp-muted text-xs mt-1">$0.00</p>
         </div>
 
-        <!-- Refill Packs -->
         <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Refill Packs</h2>
         </div>
-        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
-          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
-        </p>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">$PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale</p>
         <div id="refillPacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
-        <!-- Tournament Packs -->
         <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Tournament Packs</h2>
           <p class="text-pp-muted text-[11px]">Entry + bonus</p>
         </div>
-        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
-          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
-        </p>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">$PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale</p>
         <div id="tournamentPacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
-        <!-- Phase Challenges -->
         <div class="flex items-baseline justify-between mb-1">
           <h2 class="text-base font-extrabold">Phase Challenges</h2>
           <p class="text-pp-muted text-[11px]">2-Step &amp; 3-Step</p>
         </div>
-        <p class="text-pp-muted text-[10px] mb-3 leading-snug">
-          $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale
-        </p>
+        <p class="text-pp-muted text-[10px] mb-3 leading-snug">$PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale</p>
         <div id="challengePacks" class="grid grid-cols-2 gap-3 mb-8"></div>
 
-        <!-- Recent purchases -->
         <div id="recentPurchases" class="hidden">
           <h2 class="text-base font-extrabold mb-2">Recent</h2>
           <div id="recentList" class="bg-pp-card border border-pp-border rounded-2xl p-1"></div>
         </div>
 
-        <!-- Virtual currency disclosure -->
         <div class="mt-8 bg-[#0f1420] border border-pp-border rounded-2xl p-4">
-          <p class="text-pp-muted text-[10px] font-extrabold uppercase tracking-widest mb-2">
-            Virtual Currency Disclosure
-          </p>
+          <p class="text-pp-muted text-[10px] font-extrabold uppercase tracking-widest mb-2">Virtual Currency Disclosure</p>
           <p class="text-pp-muted text-[11px] leading-relaxed">
-            Pop Points ($PP) are virtual entertainment credits used only within
-            Player Pops. They have no cash value, are non-transferable, and
-            cannot be redeemed for money. $PP are non-redeemable play points ·
-            100 $PP ≈ $1 comparison for scale. All purchases are final and
-            non-refundable except where required by law. $PP do not constitute
-            gambling or wagering. Player Pops is a skill-based contest
-            platform. See our
-            <a href="/terms" class="text-pp-accent underline">Terms &amp; Contest Rules</a>
-            and
-            <a href="/privacy" class="text-pp-accent underline">Privacy Policy</a>.
+            Pop Points ($PP) are virtual entertainment credits used only within Player Pops. They have no cash value, are non-transferable, and cannot be redeemed for money. $PP are non-redeemable play points · 100 $PP ≈ $1 comparison for scale. All purchases are final and non-refundable except where required by law. $PP do not constitute gambling or wagering. Player Pops is a skill-based contest platform. See our
+            <a href="/terms" class="text-pp-accent underline">Terms &amp; Contest Rules</a> and <a href="/privacy" class="text-pp-accent underline">Privacy Policy</a>.
           </p>
         </div>
       </section>
@@ -231,27 +281,24 @@
     </footer>
   </div>
 
+  <!-- Hidden file input for avatar upload -->
+  <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+
   <!-- ============================================================ -->
   <!-- JS                                                            -->
   <!-- ============================================================ -->
   <script>
     // ============================================================
-    // CONFIG — replace with your project values
+    // CONFIG
     // ============================================================
     const SUPABASE_URL = 'https://tjkwondckfimadccfbhf.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqa3dvbmRja2ZpbWFkY2NmYmhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5OTg2MzAsImV4cCI6MjExMDU3NDYzMH0.k9RV2K7Mt-jAUO5yEDTgCevnZY8VeCrwuP0jwfnwsBs';
 
     const POINTS_PER_DOLLAR = 100;
-
-    // Official league logos (same URLs the mobile app uses)
     const NBA_LOGO_URI = 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png';
     const NFL_LOGO_URI = 'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png';
+    const APP_DOWNLOAD_URL = '/download';
 
-    // ------------------------------------------------------------
-    // Stripe Payment Links — replace each placeholder with your
-    // real Payment Link URL. Click-time appends ?client_reference_id
-    // so your webhook can credit the exact buyer.
-    // ------------------------------------------------------------
     const STRIPE_LINKS = {
       pack_200:            'https://stripe.com/YOUR_LINK_200',
       pack_500:            'https://stripe.com/YOUR_LINK_500',
@@ -286,21 +333,13 @@
     ];
 
     const TOURNAMENT_PACKS = [
-      { id: 'tourney_nfl_15', sport: 'NFL', priceCents: 1500,
-        entryValue: 1000, bonus: 500, label: '$15',
-        color: '#a78bfa', logoUrl: NFL_LOGO_URI },
-      { id: 'tourney_nba_15', sport: 'NBA', priceCents: 1500,
-        entryValue: 1000, bonus: 500, label: '$15',
-        color: '#22d3ee', logoUrl: NBA_LOGO_URI },
+      { id: 'tourney_nfl_15', sport: 'NFL', priceCents: 1500, entryValue: 1000, bonus: 500, label: '$15', color: '#a78bfa', logoUrl: NFL_LOGO_URI },
+      { id: 'tourney_nba_15', sport: 'NBA', priceCents: 1500, entryValue: 1000, bonus: 500, label: '$15', color: '#22d3ee', logoUrl: NBA_LOGO_URI },
     ];
 
     const CHALLENGE_PACKS = [
-      { id: 'challenge_2step_25', type: '2-STEP', priceCents: 2500,
-        entryValue: 2500, bonus: 0, label: '$25',
-        color: '#22d3ee', icon: 'disc', desc: '2-Step Challenge' },
-      { id: 'challenge_3step_20', type: '3-STEP', priceCents: 2000,
-        entryValue: 2000, bonus: 0, label: '$20',
-        color: '#a78bfa', icon: 'trophy', desc: '3-Step Challenge' },
+      { id: 'challenge_2step_25', type: '2-STEP', priceCents: 2500, entryValue: 2500, bonus: 0, label: '$25', color: '#22d3ee', icon: 'disc', desc: '2-Step Challenge' },
+      { id: 'challenge_3step_20', type: '3-STEP', priceCents: 2000, entryValue: 2000, bonus: 0, label: '$20', color: '#a78bfa', icon: 'trophy', desc: '3-Step Challenge' },
     ];
 
     // ============================================================
@@ -310,55 +349,72 @@
     let currentUser = null;
     let currentProfile = null;
     let activeChannel = null;
+    let menuOpen = false;
 
     // ============================================================
     // DOM refs
     // ============================================================
     const $ = (id) => document.getElementById(id);
-
-    const authScreen    = $('authScreen');
-    const appScreen     = $('appScreen');
-    const authForm      = $('authForm');
-    const emailInput    = $('email');
-    const passwordInput = $('password');
-    const referralInput = $('referral');
-    const referralWrap  = $('referralWrap');
-    const authBtn       = $('authBtn');
-    const authError     = $('authError');
-    const authSubtitle  = $('authSubtitle');
+    const authScreen = $('authScreen'), appScreen = $('appScreen');
+    const authForm = $('authForm'), emailInput = $('email'), passwordInput = $('password');
+    const referralInput = $('referral'), referralWrap = $('referralWrap');
+    const authBtn = $('authBtn'), authError = $('authError'), authSubtitle = $('authSubtitle');
     const toggleModeBtn = $('toggleMode');
-
-    const headerEmail     = $('headerEmail');
-    const balanceValue    = $('balanceValue');
-    const storeBalance    = $('storeBalance');
-    const storeBalanceUSD = $('storeBalanceUSD');
-    const logoutBtn       = $('logoutBtn');
-    const balancePill     = $('balancePill');
-
-    const refillPacksEl     = $('refillPacks');
-    const tournamentPacksEl = $('tournamentPacks');
-    const challengePacksEl  = $('challengePacks');
-    const recentPurchasesEl = $('recentPurchases');
-    const recentListEl      = $('recentList');
+    const headerEmail = $('headerEmail'), balanceValue = $('balanceValue');
+    const storeBalance = $('storeBalance'), storeBalanceUSD = $('storeBalanceUSD');
+    const balancePill = $('balancePill');
+    const profileBubble = $('profileBubble'), profileMenu = $('profileMenu');
+    const bubbleAvatarImg = $('bubbleAvatarImg'), bubbleAvatarInitial = $('bubbleAvatarInitial');
+    const menuDisplayName = $('menuDisplayName'), menuEmail = $('menuEmail');
+    const menuEditAvatar = $('menuEditAvatar'), menuChangeEmail = $('menuChangeEmail');
+    const menuGoToApp = $('menuGoToApp'), menuDeleteAccount = $('menuDeleteAccount');
+    const menuLogout = $('menuLogout');
+    const avatarFileInput = $('avatarFileInput');
+    const refillPacksEl = $('refillPacks'), tournamentPacksEl = $('tournamentPacks');
+    const challengePacksEl = $('challengePacks'), recentPurchasesEl = $('recentPurchases');
+    const recentListEl = $('recentList');
 
     // ============================================================
-    // Formatting
+    // Helpers
     // ============================================================
     function pts(n) { return Number(n || 0).toLocaleString(); }
     function dollars(pp) { return `$${(Number(pp || 0) / POINTS_PER_DOLLAR).toFixed(2)}`; }
     function dollarsCents(cents) { return `$${(Number(cents || 0) / 100).toFixed(2)}`; }
-
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
     function showError(msg) {
       if (!msg) { authError.classList.add('hidden'); return; }
       authError.textContent = msg;
       authError.classList.remove('hidden');
     }
 
-    function escapeHtml(s) {
-      return String(s ?? '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    // ============================================================
+    // Profile dropdown open/close
+    // ============================================================
+    function openMenu() {
+      menuOpen = true;
+      profileMenu.classList.add('open');
+      profileBubble.setAttribute('aria-expanded', 'true');
     }
+    function closeMenu() {
+      menuOpen = false;
+      profileMenu.classList.remove('open');
+      profileBubble.setAttribute('aria-expanded', 'false');
+    }
+    profileBubble.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menuOpen ? closeMenu() : openMenu();
+    });
+    document.addEventListener('click', (e) => {
+      if (menuOpen && !profileMenu.contains(e.target) && !profileBubble.contains(e.target)) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) closeMenu();
+    });
 
     // ============================================================
     // Auth
@@ -368,16 +424,12 @@
       const isSignup = mode === 'signup';
       authSubtitle.textContent = isSignup ? 'Create your account' : 'Welcome back';
       authBtn.textContent = isSignup ? 'Sign Up' : 'Log In';
-      toggleModeBtn.textContent = isSignup
-        ? 'Already have an account? Log in'
-        : "Don't have an account? Sign up";
+      toggleModeBtn.textContent = isSignup ? 'Already have an account? Log in' : "Don't have an account? Sign up";
       referralWrap.classList.toggle('hidden', !isSignup);
       showError('');
     }
 
-    toggleModeBtn.addEventListener('click', () => {
-      setAuthMode(authMode === 'login' ? 'signup' : 'login');
-    });
+    toggleModeBtn.addEventListener('click', () => setAuthMode(authMode === 'login' ? 'signup' : 'login'));
 
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -418,7 +470,7 @@
     async function loadProfile(userId) {
       const { data, error } = await sb
         .from('profiles')
-        .select('id, email, display_name, pop_points, is_admin')
+        .select('id, email, display_name, pop_points, is_admin, avatar_url')
         .eq('id', userId)
         .single();
       currentProfile = error ? null : data;
@@ -427,27 +479,39 @@
 
     function renderProfile() {
       const email = currentUser?.email || '—';
-      headerEmail.textContent = currentProfile?.display_name
-        ? `${currentProfile.display_name} · ${email}`
-        : email;
+      headerEmail.textContent = currentProfile?.display_name ? `${currentProfile.display_name} · ${email}` : email;
 
       const balance = currentProfile?.pop_points ?? 0;
       balanceValue.textContent = pts(balance);
       storeBalance.textContent = pts(balance);
       storeBalanceUSD.textContent = dollars(balance);
+
+      // Menu header
+      menuDisplayName.textContent = currentProfile?.display_name || currentUser?.email?.split('@')[0] || 'Player';
+      menuEmail.textContent = currentUser?.email || '—';
+
+      // Profile bubble avatar
+      const avatarUrl = currentProfile?.avatar_url || null;
+      if (avatarUrl) {
+        bubbleAvatarImg.src = avatarUrl;
+        bubbleAvatarImg.classList.remove('hidden');
+        bubbleAvatarInitial.classList.add('hidden');
+      } else {
+        bubbleAvatarImg.classList.add('hidden');
+        bubbleAvatarInitial.classList.remove('hidden');
+        bubbleAvatarInitial.textContent = (currentProfile?.display_name || currentUser?.email || '?').charAt(0).toUpperCase();
+      }
     }
 
     function subscribeToBalance(userId) {
       if (activeChannel) { sb.removeChannel(activeChannel); activeChannel = null; }
       activeChannel = sb
         .channel('web-profile-balance')
-        .on('postgres_changes', {
-          event: 'UPDATE', schema: 'public', table: 'profiles',
-          filter: `id=eq.${userId}`,
-        }, (payload) => {
-          currentProfile = { ...(currentProfile || {}), ...payload.new };
-          renderProfile();
-        })
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${userId}` },
+          (payload) => {
+            currentProfile = { ...(currentProfile || {}), ...payload.new };
+            renderProfile();
+          })
         .subscribe();
     }
 
@@ -462,10 +526,7 @@
         .order('created_at', { ascending: false })
         .limit(5);
 
-      if (!data || data.length === 0) {
-        recentPurchasesEl.classList.add('hidden');
-        return;
-      }
+      if (!data || data.length === 0) { recentPurchasesEl.classList.add('hidden'); return; }
       recentListEl.innerHTML = data.map((r) => `
         <div class="flex items-center justify-between px-3 py-2.5">
           <div class="min-w-0">
@@ -485,15 +546,10 @@
       return items.map((p) => {
         const isTournament = !!p.sport;
         const isChallenge = !!p.type;
-        const total = isTournament || isChallenge
-          ? p.entryValue + p.bonus
-          : p.base + p.bonus;
-
+        const total = isTournament || isChallenge ? p.entryValue + p.bonus : p.base + p.bonus;
         const accent = p.color || '#22d3ee';
-        const borderStyle = (isTournament || isChallenge)
-          ? `style="border-color:${accent}40"` : '';
+        const borderStyle = (isTournament || isChallenge) ? `style="border-color:${accent}40"` : '';
 
-        // Logo / icon for the header line
         const logoHtml = p.logoUrl
           ? `<img src="${p.logoUrl}" alt="${p.sport}" style="width:20px; height:20px; object-fit:contain; margin-right:6px" />`
           : p.icon
@@ -516,9 +572,7 @@
           ? `<span class="inline-block mt-1.5 text-[10px] font-extrabold text-emerald-400 bg-emerald-400/10 border border-emerald-400 rounded-full px-2 py-0.5">+${pts(p.bonus)} $PP BONUS</span>`
           : '';
 
-        const btnStyle = (isTournament || isChallenge)
-          ? `style="background:${accent}"`
-          : 'style="background:#22d3ee"';
+        const btnStyle = (isTournament || isChallenge) ? `style="background:${accent}"` : 'style="background:#22d3ee"';
 
         return `
           <div class="flex flex-col bg-pp-card border border-pp-border rounded-xl p-3.5" ${borderStyle}>
@@ -529,11 +583,8 @@
               ${bonusBadge}
               <p class="text-pp-muted text-[10px] mt-1.5">${dollarsCents(p.priceCents)} USD</p>
             </div>
-            <button
-              class="buyBtn mt-3 w-full font-extrabold text-xs text-pp-bg rounded-lg py-2.5 hover:opacity-90 transition"
-              ${btnStyle}
-              data-item-id="${p.id}"
-            >Buy</button>
+            <button class="buyBtn mt-3 w-full font-extrabold text-xs text-pp-bg rounded-lg py-2.5 hover:opacity-90 transition"
+              ${btnStyle} data-item-id="${p.id}">Buy</button>
           </div>
         `;
       }).join('');
@@ -549,49 +600,35 @@
     }
 
     // ============================================================
-    // Purchase — Stripe Payment Link redirect
+    // Purchase
     // ============================================================
     async function handlePurchase(itemId) {
       if (!currentUser) { alert('Please log in to make a purchase.'); return; }
-
-      const item = [
-        ...REFILL_PACKS, ...TOURNAMENT_PACKS, ...CHALLENGE_PACKS,
-      ].find((p) => p.id === itemId);
+      const item = [...REFILL_PACKS, ...TOURNAMENT_PACKS, ...CHALLENGE_PACKS].find((p) => p.id === itemId);
       if (!item) return;
 
       const link = STRIPE_LINKS[itemId];
       if (!link || link.includes('YOUR_LINK')) {
-        alert(
-          `Stripe Payment Link not configured for ${item.label}.\n\n` +
-          `Set STRIPE_LINKS['${itemId}'] in index.html to your real Payment Link.`
-        );
+        alert(`Stripe Payment Link not configured for ${item.label}.\n\nSet STRIPE_LINKS['${itemId}'] in index.html to your real Payment Link.`);
         return;
       }
 
       const isTournament = !!item.sport;
       const isChallenge = !!item.type;
-      const pointsGranted = (isTournament || isChallenge)
-        ? item.entryValue + item.bonus
-        : item.base + item.bonus;
+      const pointsGranted = (isTournament || isChallenge) ? item.entryValue + item.bonus : item.base + item.bonus;
 
-      const ok = window.confirm(
-        `Purchase ${item.label} → ${pts(pointsGranted)} Pop Points ($PP)?\n\n` +
-        `You'll be redirected to Stripe to complete payment.`
-      );
+      const ok = window.confirm(`Purchase ${item.label} → ${pts(pointsGranted)} Pop Points ($PP)?\n\nYou'll be redirected to Stripe to complete payment.`);
       if (!ok) return;
 
       const url = new URL(link);
       url.searchParams.set('client_reference_id', currentUser.id);
-      if (currentUser.email) {
-        url.searchParams.set('prefilled_email', currentUser.email);
-      }
+      if (currentUser.email) url.searchParams.set('prefilled_email', currentUser.email);
       url.searchParams.set('metadata[item_id]', item.id);
-
       window.location.href = url.toString();
     }
 
     // ============================================================
-    // Tabs (Store only — Terms & Privacy are now external links)
+    // Tabs
     // ============================================================
     function setTab(tab) {
       document.querySelectorAll('.navTab').forEach((btn) => {
@@ -603,11 +640,141 @@
         btn.classList.toggle('text-pp-muted', !isActive);
       });
     }
-
     document.querySelectorAll('.navTab').forEach((btn) => {
       btn.addEventListener('click', () => setTab(btn.dataset.tab));
     });
-    balancePill.addEventListener('click', () => setTab('store'));
+    balancePill.addEventListener('click', () => { setTab('store'); closeMenu(); });
+
+    // ============================================================
+    // Menu actions
+    // ============================================================
+
+    // --- Edit Profile Picture ---
+    menuEditAvatar.addEventListener('click', () => {
+      closeMenu();
+      avatarFileInput.click();
+    });
+
+    avatarFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      avatarFileInput.value = ''; // reset so same file can be picked again
+      if (!file || !currentUser) return;
+
+      try {
+        const userId = currentUser.id;
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const contentType = ext === 'png' ? 'image/png' : 'image/jpeg';
+        const filePath = `${userId}/avatar.${ext}`;
+
+        const arrayBuffer = await file.arrayBuffer();
+
+        const { error: uploadErr } = await sb.storage
+          .from('avatars')
+          .upload(filePath, arrayBuffer, { contentType, upsert: true });
+
+        if (uploadErr) throw uploadErr;
+
+        const { data: publicUrlData } = sb.storage.from('avatars').getPublicUrl(filePath);
+        const publicUrl = publicUrlData?.publicUrl;
+        if (!publicUrl) throw new Error('Could not get public avatar URL');
+
+        const finalUrl = `${publicUrl}?t=${Date.now()}`;
+
+        const { error: dbErr } = await sb
+          .from('profiles')
+          .update({ avatar_url: finalUrl })
+          .eq('id', userId);
+
+        if (dbErr) throw dbErr;
+
+        await loadProfile(userId);
+        alert('Profile picture updated.');
+      } catch (err) {
+        alert('Upload failed: ' + (err.message || 'Could not upload profile picture.'));
+      }
+    });
+
+    // --- Change Email ---
+    menuChangeEmail.addEventListener('click', async () => {
+      closeMenu();
+      if (!currentUser) return;
+
+      const newEmail = prompt('Enter your new email address:', currentUser.email || '');
+      if (!newEmail || newEmail.trim() === '' || newEmail.trim() === currentUser.email) return;
+
+      try {
+        // NOTE: Supabase requires email confirmation by default.
+        // This triggers a confirmation email to the NEW address.
+        // The email only actually changes after the user clicks the link.
+        const { error } = await sb.auth.updateUser({ email: newEmail.trim() });
+        if (error) throw error;
+        alert('Confirmation email sent to ' + newEmail.trim() + '.\n\nClick the link in that email to complete the change.');
+      } catch (err) {
+        alert('Change email failed: ' + (err.message || 'Unknown error'));
+      }
+    });
+
+    // --- Go to the App ---
+    menuGoToApp.addEventListener('click', () => {
+      closeMenu();
+      // NOTE: True "already installed + logged in" detection requires
+      // Universal Links / App Links configured on your domain, or the
+      // getInstalledRelatedApps API (Android only, requires manifest).
+      // Without that, we can only try a deep link and fall back to /download.
+      //
+      // Current behavior: navigate to /download, which should detect
+      // whether the user has the app and either open it or show download CTA.
+      window.location.href = APP_DOWNLOAD_URL;
+    });
+
+    // --- Delete Account ---
+    menuDeleteAccount.addEventListener('click', async () => {
+      closeMenu();
+      if (!currentUser) return;
+
+      const confirmed = confirm(
+        'Delete your Player Pops account?\n\n' +
+        'This is PERMANENT and cannot be undone.\n\n' +
+        'Your profile, Pop Points balance, ledger history, wagers, ' +
+        'tournament entries, challenges, and store purchases will be deleted.\n\n' +
+        'Any unspent $PP will be forfeited.'
+      );
+      if (!confirmed) return;
+
+      const secondConfirm = confirm('Are you absolutely sure? This cannot be undone.');
+      if (!secondConfirm) return;
+
+      try {
+        // NOTE: sb.auth.admin.deleteUser() requires a service_role key
+        // and MUST NOT be called from the browser.
+        //
+        // You need a Supabase Edge Function (or your own backend) that:
+        // 1. Verifies the caller's JWT (the logged-in user)
+        // 2. Calls supabaseAdmin.auth.admin.deleteUser(user.id)
+        // 3. Cleans up profiles, wagers, entries, purchases, etc.
+        //
+        // Placeholder: call an RPC or edge function named 'delete_my_account'.
+        const { error } = await sb.rpc('delete_my_account');
+        if (error) throw error;
+
+        await sb.auth.signOut();
+        exitApp();
+        alert('Your account has been deleted.');
+      } catch (err) {
+        alert(
+          'Delete account failed: ' + (err.message || 'Unknown error') +
+          '\n\nThis feature requires a backend function (delete_my_account RPC or Edge Function) ' +
+          'to be deployed on your Supabase project.'
+        );
+      }
+    });
+
+    // --- Log Out ---
+    menuLogout.addEventListener('click', async () => {
+      closeMenu();
+      await sb.auth.signOut();
+      exitApp();
+    });
 
     // ============================================================
     // Session transitions
@@ -627,17 +794,13 @@
       currentUser = null;
       currentProfile = null;
       if (activeChannel) { sb.removeChannel(activeChannel); activeChannel = null; }
+      closeMenu();
       appScreen.classList.add('hidden');
       authScreen.classList.remove('hidden');
       setAuthMode('login');
       authForm.reset();
       showError('');
     }
-
-    logoutBtn.addEventListener('click', async () => {
-      await sb.auth.signOut();
-      exitApp();
-    });
 
     // ============================================================
     // Bootstrap
