@@ -149,11 +149,10 @@
           <h1 class="text-lg font-extrabold leading-tight">
             <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
           </h1>
-          <p id="headerEmail" class="text-pp-muted text-[11px] truncate">—</p>
         </div>
 
         <div class="flex items-center gap-2 relative">
-          <!-- Balance pill (still visible, quick store access) -->
+          <!-- Balance pill -->
           <button id="balancePill"
             class="flex items-center gap-1.5 bg-pp-card border border-pp-accent rounded-full px-3 py-1.5 hover:bg-pp-accent/10 transition"
             title="Go to Store">
@@ -360,7 +359,7 @@
     const referralInput = $('referral'), referralWrap = $('referralWrap');
     const authBtn = $('authBtn'), authError = $('authError'), authSubtitle = $('authSubtitle');
     const toggleModeBtn = $('toggleMode');
-    const headerEmail = $('headerEmail'), balanceValue = $('balanceValue');
+    const balanceValue = $('balanceValue');
     const storeBalance = $('storeBalance'), storeBalanceUSD = $('storeBalanceUSD');
     const balancePill = $('balancePill');
     const profileBubble = $('profileBubble'), profileMenu = $('profileMenu');
@@ -478,9 +477,6 @@
     }
 
     function renderProfile() {
-      const email = currentUser?.email || '—';
-      headerEmail.textContent = currentProfile?.display_name ? `${currentProfile.display_name} · ${email}` : email;
-
       const balance = currentProfile?.pop_points ?? 0;
       balanceValue.textContent = pts(balance);
       storeBalance.textContent = pts(balance);
@@ -657,7 +653,7 @@
 
     avatarFileInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
-      avatarFileInput.value = ''; // reset so same file can be picked again
+      avatarFileInput.value = '';
       if (!file || !currentUser) return;
 
       try {
@@ -703,9 +699,6 @@
       if (!newEmail || newEmail.trim() === '' || newEmail.trim() === currentUser.email) return;
 
       try {
-        // NOTE: Supabase requires email confirmation by default.
-        // This triggers a confirmation email to the NEW address.
-        // The email only actually changes after the user clicks the link.
         const { error } = await sb.auth.updateUser({ email: newEmail.trim() });
         if (error) throw error;
         alert('Confirmation email sent to ' + newEmail.trim() + '.\n\nClick the link in that email to complete the change.');
@@ -717,13 +710,6 @@
     // --- Go to the App ---
     menuGoToApp.addEventListener('click', () => {
       closeMenu();
-      // NOTE: True "already installed + logged in" detection requires
-      // Universal Links / App Links configured on your domain, or the
-      // getInstalledRelatedApps API (Android only, requires manifest).
-      // Without that, we can only try a deep link and fall back to /download.
-      //
-      // Current behavior: navigate to /download, which should detect
-      // whether the user has the app and either open it or show download CTA.
       window.location.href = APP_DOWNLOAD_URL;
     });
 
@@ -745,15 +731,6 @@
       if (!secondConfirm) return;
 
       try {
-        // NOTE: sb.auth.admin.deleteUser() requires a service_role key
-        // and MUST NOT be called from the browser.
-        //
-        // You need a Supabase Edge Function (or your own backend) that:
-        // 1. Verifies the caller's JWT (the logged-in user)
-        // 2. Calls supabaseAdmin.auth.admin.deleteUser(user.id)
-        // 3. Cleans up profiles, wagers, entries, purchases, etc.
-        //
-        // Placeholder: call an RPC or edge function named 'delete_my_account'.
         const { error } = await sb.rpc('delete_my_account');
         if (error) throw error;
 
