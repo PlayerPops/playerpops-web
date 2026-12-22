@@ -29,6 +29,10 @@
     };
   </script>
 
+  <!-- Monochrome Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
   <style>
     html, body { background-color: #0b0f17; }
     .glow-btn {
@@ -47,6 +51,7 @@
       50%      { opacity: 0.6; transform: scale(0.85); }
     }
     .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+    ion-icon { display: inline-block; vertical-align: middle; }
   </style>
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen flex flex-col">
@@ -99,6 +104,17 @@
           </div>
         </div>
 
+        <!-- Android Section -->
+        <div class="flex items-center gap-3 mb-3">
+          <ion-icon name="logo-android" style="font-size: 22px; color: #22d3ee;"></ion-icon>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-extrabold text-pp-text">Android</p>
+            <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
+              Direct .apk install for Android devices
+            </p>
+          </div>
+        </div>
+
         <!-- Android Download Button -->
         <a
           href="https://github.com/PlayerPops/playerpops-web/releases/download/v2.0.0/player-pops.apk"
@@ -123,7 +139,7 @@
         <!-- iOS / Expo Go Card -->
         <div class="bg-pp-bg border border-pp-border rounded-xl px-4 py-4">
           <div class="flex items-center gap-3 mb-3">
-            <span class="text-2xl">📱</span>
+            <ion-icon name="phone-portrait-outline" style="font-size: 22px; color: #22d3ee;"></ion-icon>
             <div class="flex-1 min-w-0">
               <p class="text-xs font-extrabold text-pp-text">iPhone / iOS</p>
               <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
@@ -132,16 +148,16 @@
             </div>
           </div>
 
-          <!-- Expo Go Launch Button -->
+          <!-- Expo Go Launch Button (same size/style as Android button) -->
           <a
             href="exp://exp.host/@playerpops/snack-ad073b6f-283c-4ffb-ba2f-c9b15efc3d3c"
-            class="glow-btn block w-full bg-pp-accent text-pp-bg text-center font-extrabold text-sm rounded-xl py-3 tracking-tight mb-2"
+            class="glow-btn block w-full bg-pp-accent text-pp-bg text-center font-extrabold text-base rounded-2xl py-4 tracking-tight"
           >
             ↓ Launch in Expo Go
           </a>
 
           <!-- Expo Go Install Hint -->
-          <p class="text-[10px] text-pp-muted text-center leading-relaxed">
+          <p class="text-[10px] text-pp-muted text-center mt-3 leading-relaxed">
             Tap Launch → Open in Expo Go → Tap Install → Download begins
           </p>
         </div>
