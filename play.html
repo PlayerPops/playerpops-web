@@ -15,12 +15,12 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
 
-    <!-- Preload Ionicons font for Expo Web / PWA (fixes missing tab + UI icons) -->
+    <!-- Ionicons font from Expo export assets (hashed filename) -->
     <style>
       @font-face {
         font-family: 'Ionicons';
-        src: url('https://cdn.jsdelivr.net/npm/@expo/vector-icons@14.0.0/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')
-          format('truetype');
+        src: url('/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf')
+            format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: block;
@@ -73,15 +73,30 @@
           });
         }
 
+        function waitForIonicons() {
+          if (document.fonts && document.fonts.load) {
+            return Promise.race([
+              document.fonts.load('16px Ionicons').catch(function () {}),
+              new Promise(function (resolve) {
+                setTimeout(resolve, 1500);
+              }),
+            ]);
+          }
+          return Promise.resolve();
+        }
+
         var fallback =
           '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
 
-        fetch('/_expo/static/js/web/')
-          .then(function (r) {
-            return r.ok ? r.text() : '';
-          })
-          .catch(function () {
-            return '';
+        waitForIonicons()
+          .then(function () {
+            return fetch('/_expo/static/js/web/')
+              .then(function (r) {
+                return r.ok ? r.text() : '';
+              })
+              .catch(function () {
+                return '';
+              });
           })
           .then(function (text) {
             var m = text.match(/index-[a-f0-9]+\.js/);
