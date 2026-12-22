@@ -12,8 +12,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
     <style id="expo-reset">
-      html,
-      body {
+      html, body {
         height: 100%;
         margin: 0;
         background-color: #0B0F17;
@@ -41,36 +40,29 @@
             });
         }
 
-        var candidates = [
-          '/_expo/static/js/web/index-2f8d7196964f357b4ff80312c91a3fdf.js'
-        ];
-
         function loadScript(src) {
           return new Promise(function (resolve, reject) {
             var s = document.createElement('script');
             s.src = src;
             s.async = false;
-            s.onload = function () { resolve(src); };
+            s.onload = resolve;
             s.onerror = function () { reject(new Error('failed ' + src)); };
             document.body.appendChild(s);
           });
         }
 
-        function tryNext(i) {
-          if (i >= candidates.length) {
-            console.error('Player Pops: bundle not found at /_expo/static/js/web/');
-            return;
-          }
-          loadScript(candidates[i]).catch(function () { tryNext(i + 1); });
-        }
+        var fallback = '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
 
         fetch('/_expo/static/js/web/')
           .then(function (r) { return r.ok ? r.text() : ''; })
           .catch(function () { return ''; })
           .then(function (text) {
             var m = text.match(/index-[a-f0-9]+\.js/);
-            if (m) candidates.unshift('/_expo/static/js/web/' + m[0]);
-            tryNext(0);
+            var src = m ? '/_expo/static/js/web/' + m[0] : fallback;
+            return loadScript(src);
+          })
+          .catch(function () {
+            return loadScript(fallback);
           });
       })();
     </script>
