@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#0B0F17" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,11 +14,25 @@
     <title>Player Pops</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
+
+    <!-- Preload Ionicons font for Expo Web / PWA (fixes missing tab + UI icons) -->
+    <style>
+      @font-face {
+        font-family: 'Ionicons';
+        src: url('https://cdn.jsdelivr.net/npm/@expo/vector-icons@14.0.0/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')
+          format('truetype');
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+      }
+    </style>
+
     <style id="expo-reset">
-      html, body {
+      html,
+      body {
         height: 100%;
         margin: 0;
-        background-color: #0B0F17;
+        background-color: #0b0f17;
       }
       body {
         overflow: hidden;
@@ -24,7 +41,10 @@
       #root {
         display: flex;
         height: 100%;
+        width: 100%;
         flex: 1;
+        flex-direction: column;
+        background-color: #0b0f17;
       }
     </style>
   </head>
@@ -46,16 +66,23 @@
             s.src = src;
             s.async = false;
             s.onload = resolve;
-            s.onerror = function () { reject(new Error('failed ' + src)); };
+            s.onerror = function () {
+              reject(new Error('failed ' + src));
+            };
             document.body.appendChild(s);
           });
         }
 
-        var fallback = '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
+        var fallback =
+          '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
 
         fetch('/_expo/static/js/web/')
-          .then(function (r) { return r.ok ? r.text() : ''; })
-          .catch(function () { return ''; })
+          .then(function (r) {
+            return r.ok ? r.text() : '';
+          })
+          .catch(function () {
+            return '';
+          })
           .then(function (text) {
             var m = text.match(/index-[a-f0-9]+\.js/);
             var src = m ? '/_expo/static/js/web/' + m[0] : fallback;
