@@ -29,10 +29,6 @@
     };
   </script>
 
-  <!-- Monochrome Ionicons -->
-  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
-
   <style>
     html, body { background-color: #0b0f17; }
     .glow-btn {
@@ -51,7 +47,6 @@
       50%      { opacity: 0.6; transform: scale(0.85); }
     }
     .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
-    ion-icon { display: inline-block; vertical-align: middle; }
   </style>
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen flex flex-col">
@@ -84,34 +79,23 @@
           </span>
         </div>
 
-        <!-- Feature Highlights (Monochrome Ionicons) -->
+        <!-- Feature Highlights -->
         <div class="space-y-2 mb-7">
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
-            <ion-icon name="basketball-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
+            <span class="text-base">🏀</span>
             <span class="text-xs font-bold text-pp-text">Live NBA &amp; NFL Player Props</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
-            <ion-icon name="trophy-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
+            <span class="text-base">🏆</span>
             <span class="text-xs font-bold text-pp-text">Daily Tournaments</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
-            <ion-icon name="disc-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
+            <span class="text-base">🎯</span>
             <span class="text-xs font-bold text-pp-text">2-Step &amp; 3-Step Phase Challenges</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
-            <ion-icon name="flash-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
-            <span class="text-xs font-bold text-pp-text">Instant $PP Account Sync &amp; Referral Rewards</span>
-          </div>
-        </div>
-
-        <!-- Android Section -->
-        <div class="flex items-center gap-3 mb-3">
-          <ion-icon name="logo-android" style="font-size: 22px; color: #22d3ee;"></ion-icon>
-          <div class="flex-1 min-w-0">
-            <p class="text-xs font-extrabold text-pp-text">Android</p>
-            <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
-              Direct .apk install for Android devices
-            </p>
+            <span class="text-base">⚡</span>
+            <span class="text-xs font-bold text-pp-text">Instant $PP Account Sync & Referral Rewards</span>
           </div>
         </div>
 
@@ -136,29 +120,21 @@
           <div class="flex-1 h-px bg-pp-border"></div>
         </div>
 
-        <!-- iOS / Expo Go Section -->
-        <div class="flex items-center gap-3 mb-3">
-          <ion-icon name="phone-portrait-outline" style="font-size: 22px; color: #22d3ee;"></ion-icon>
-          <div class="flex-1 min-w-0">
-            <p class="text-xs font-extrabold text-pp-text">iPhone / iOS</p>
-            <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
-              Launch on iOS via Expo Go
-            </p>
+        <!-- iOS Card -->
+        <div class="bg-pp-bg border border-pp-border rounded-xl px-4 py-4">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-extrabold text-pp-text">iPhone / iOS</p>
+              <p class="text-[10px] font-semibold text-pp-muted mt-0.5">
+                iOS App Store &amp; TestFlight coming soon
+              </p>
+            </div>
+            <span class="text-[9px] font-extrabold tracking-widest uppercase text-pp-muted border border-pp-border rounded-full px-2 py-1 shrink-0">
+              Soon
+            </span>
           </div>
         </div>
-
-        <!-- Expo Go Launch Button -->
-        <a
-          href="exp://exp.host/@playerpops/snack-ad073b6f-283c-4ffb-ba2f-c9b15efc3d3c"
-          class="glow-btn block w-full bg-pp-accent text-pp-bg text-center font-extrabold text-base rounded-2xl py-4 tracking-tight"
-        >
-          ↓ Launch in Expo Go
-        </a>
-
-        <!-- Expo Go Install Hint -->
-        <p class="text-[10px] text-pp-muted text-center mt-3 leading-relaxed">
-          Tap Launch → Open in Expo Go → Tap Install → Download begins
-        </p>
 
       </div>
 
