@@ -2,7 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="/" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta
       name="viewport"
@@ -17,20 +16,20 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
 
-    <!-- Ionicons font from repo root /assets (hashed filename) -->
+    <!-- Load Ionicons font from public CDN (no repo file path needed) -->
     <style>
       @font-face {
         font-family: 'Ionicons';
-        src: url('/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf')
-            format('truetype');
+        src: url('https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf')
+          format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: block;
       }
       @font-face {
         font-family: 'ionicons';
-        src: url('/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf')
-            format('truetype');
+        src: url('https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf')
+          format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: block;
@@ -83,6 +82,29 @@
           });
         }
 
+        var cdnFont =
+          'https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf';
+
+        // Rewrite any Ionicons.ttf request Expo's JS makes to the CDN font
+        var origFetch = window.fetch;
+        window.fetch = function (input, init) {
+          try {
+            var url = typeof input === 'string' ? input : input && input.url;
+            if (url && /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url)) {
+              return origFetch.call(this, cdnFont, init);
+            }
+          } catch (e) {}
+          return origFetch.apply(this, arguments);
+        };
+
+        var origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          if (typeof url === 'string' && /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url)) {
+            arguments[1] = cdnFont;
+          }
+          return origOpen.apply(this, arguments);
+        };
+
         function waitForIonicons() {
           if (document.fonts && document.fonts.load) {
             return Promise.race([
@@ -95,54 +117,12 @@
           return Promise.resolve();
         }
 
-        var realFontUrl =
-          '/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf';
-
-        // Rewrite any relative/unhashed Ionicons.ttf fetch to the real hashed font
-        var origFetch = window.fetch;
-        window.fetch = function (input, init) {
-          try {
-            var url = typeof input === 'string' ? input : input && input.url;
-            if (
-              url &&
-              /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url) &&
-              url.indexOf('b4eb097d35f44ed943676fd56f6bdc51') === -1
-            ) {
-              return origFetch.call(this, realFontUrl, init);
-            }
-          } catch (e) {}
-          return origFetch.apply(this, arguments);
-        };
-
-        var origOpen = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function (method, url) {
-          if (
-            typeof url === 'string' &&
-            /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url) &&
-            url.indexOf('b4eb097d35f44ed943676fd56f6bdc51') === -1
-          ) {
-            arguments[1] = realFontUrl;
-          }
-          return origOpen.apply(this, arguments);
-        };
-
         var fallback =
           '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
 
         waitForIonicons()
           .then(function () {
-            return fetch('/_expo/static/js/web/')
-              .then(function (r) {
-                return r.ok ? r.text() : '';
-              })
-              .catch(function () {
-                return '';
-              });
-          })
-          .then(function (text) {
-            var m = text.match(/index-[a-f0-9]+\.js/);
-            var src = m ? '/_expo/static/js/web/' + m[0] : fallback;
-            return loadScript(src);
+            return loadScript(fallback);
           })
           .catch(function () {
             return loadScript(fallback);
