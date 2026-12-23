@@ -1,0 +1,26 @@
+{
+  "name": "Player Pops",
+  "short_name": "Player Pops",
+  "description": "Where Player Props Live.",
+  "start_url": "/play",
+  "scope": "/play",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/play/assets/assets/ppops-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/play/assets/assets/ppops-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
