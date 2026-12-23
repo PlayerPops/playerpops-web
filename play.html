@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <base href="/" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta
       name="viewport"
@@ -9,26 +10,19 @@
     />
     <meta name="theme-color" content="#0B0F17" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Player Pops" />
     <title>Player Pops</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
 
-    <!-- Preload actual hashed Ionicons font from repo root /assets -->
-    <link
-      rel="preload"
-      as="font"
-      type="font/ttf"
-      crossorigin
-      href="/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf"
-    />
-
+    <!-- Ionicons font from repo root /assets (hashed filename) -->
     <style>
       @font-face {
         font-family: 'Ionicons';
         src: url('/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf')
-          format('truetype');
+            format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: block;
@@ -36,7 +30,7 @@
       @font-face {
         font-family: 'ionicons';
         src: url('/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf')
-          format('truetype');
+            format('truetype');
         font-weight: normal;
         font-style: normal;
         font-display: block;
@@ -104,7 +98,7 @@
         var realFontUrl =
           '/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf';
 
-        // Rewrite any un-hashed Ionicons.ttf request Expo's JS makes
+        // Rewrite any relative/unhashed Ionicons.ttf fetch to the real hashed font
         var origFetch = window.fetch;
         window.fetch = function (input, init) {
           try {
