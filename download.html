@@ -65,38 +65,33 @@
       <!-- ============================================ -->
       <div class="bg-pp-card border border-pp-border rounded-3xl p-6 shadow-2xl">
 
-        <!-- Centered Top Logo -->
-        <img
-          src="/ppops-icon.png"
-          alt="Player Pops"
-          style="width: 110px; height: 110px; border-radius: 24px; margin: 0 auto 16px; display: block; box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);"
-        />
-
-        <!-- Title -->
-        <h1 class="text-center text-3xl font-extrabold tracking-tight">
-          <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
-        </h1>
-
-        <!-- Slogan -->
-        <p class="text-center text-xs font-bold tracking-widest uppercase text-pp-accent mt-2">
-          Where Player Props Live
-        </p>
-
-        <!-- Badge -->
-        <div class="flex items-center justify-center mt-3 mb-4">
-          <span class="inline-flex items-center gap-1.5 bg-pp-bg border border-pp-accent/60 rounded-full px-3 py-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-pp-accent pulse-dot"></span>
-            <span class="text-[10px] font-extrabold text-pp-accent tracking-widest uppercase">
-              Official Mobile Beta
-            </span>
-          </span>
+        <!-- Logo + Wordmark Row -->
+        <div class="flex items-center gap-3.5 mb-5">
+          <img
+            src="/ppops-icon.png"
+            alt="Player Pops"
+            style="width: 64px; height: 64px; border-radius: 16px; display: block; box-shadow: 0 0 20px rgba(34, 211, 238, 0.25); flex-shrink: 0;"
+          />
+          <div class="min-w-0">
+            <h1 class="text-2xl font-extrabold tracking-tight leading-tight">
+              <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5">
+              <span class="inline-flex items-center gap-1.5 bg-pp-bg border border-pp-accent/60 rounded-full px-2.5 py-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-pp-accent pulse-dot"></span>
+                <span class="text-[9px] font-extrabold text-pp-accent tracking-wider uppercase">
+                  Official Mobile Beta
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- Welcome bonus banner -->
-        <div class="flex items-center justify-center mb-6">
-          <div class="inline-flex items-center gap-2 bg-pp-accent/10 border border-pp-accent/60 rounded-full px-3.5 py-1.5">
-            <ion-icon name="gift-outline" style="font-size: 14px; color: #22d3ee;"></ion-icon>
-            <span class="text-[11px] font-extrabold text-pp-text">
+        <div class="mb-6">
+          <div class="flex items-center gap-2 bg-pp-accent/10 border border-pp-accent/60 rounded-xl px-3.5 py-2.5">
+            <ion-icon name="gift-outline" style="font-size: 16px; color: #22d3ee; flex-shrink: 0;"></ion-icon>
+            <span class="text-[11px] font-extrabold text-pp-text leading-snug">
               Get <span class="text-pp-accent">3,000 Pop Points ($PP)</span> when you sign up
             </span>
           </div>
@@ -122,14 +117,7 @@
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
             <ion-icon name="gift-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
-            <span class="text-xs font-bold text-pp-text">Player's Corner — Rewards, Tokens &amp; Promo Codes</span>
-          </div>
-          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
-            <ion-icon name="flash-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
-            <span class="text-xs font-bold text-pp-text">
-              Moonshot &amp; Break The Bank Tokens
-              <span class="text-pp-muted font-semibold"> (up to +200% Boost)</span>
-            </span>
+            <span class="text-xs font-bold text-pp-text">Player's Corner — Rewards, Tokens, Promo Codes &amp; Referrals</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
             <ion-icon name="sync-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
@@ -169,7 +157,7 @@
           <div class="flex-1 h-px bg-pp-border"></div>
         </div>
 
-        <!-- iOS Section (No inner card — aligns with Android section above) -->
+        <!-- iOS Section -->
         <div class="flex items-center gap-3">
           <ion-icon name="phone-portrait-outline" style="font-size: 22px; color: #22d3ee;"></ion-icon>
           <div class="flex-1 min-w-0">
@@ -182,6 +170,11 @@
             Soon
           </span>
         </div>
+
+        <!-- Subtle Slogan -->
+        <p class="text-center text-xs font-medium text-white/80 tracking-wide mt-6">
+          Where Player Props Live
+        </p>
 
       </div>
 
