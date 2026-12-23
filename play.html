@@ -16,7 +16,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
 
-    <!-- Load Ionicons font from public CDN (no repo file path needed) -->
+    <!-- Ionicons from CDN — works regardless of repo/vercel paths -->
     <style>
       @font-face {
         font-family: 'Ionicons';
@@ -69,23 +69,10 @@
             });
         }
 
-        function loadScript(src) {
-          return new Promise(function (resolve, reject) {
-            var s = document.createElement('script');
-            s.src = src;
-            s.async = false;
-            s.onload = resolve;
-            s.onerror = function () {
-              reject(new Error('failed ' + src));
-            };
-            document.body.appendChild(s);
-          });
-        }
-
         var cdnFont =
           'https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf';
 
-        // Rewrite any Ionicons.ttf request Expo's JS makes to the CDN font
+        // Force ANY Ionicons.ttf request Expo's JS makes to use CDN
         var origFetch = window.fetch;
         window.fetch = function (input, init) {
           try {
@@ -105,6 +92,19 @@
           return origOpen.apply(this, arguments);
         };
 
+        function loadScript(src) {
+          return new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = resolve;
+            s.onerror = function () {
+              reject(new Error('failed ' + src));
+            };
+            document.body.appendChild(s);
+          });
+        }
+
         function waitForIonicons() {
           if (document.fonts && document.fonts.load) {
             return Promise.race([
@@ -117,16 +117,16 @@
           return Promise.resolve();
         }
 
-        var fallback =
+        var bundle =
           '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
 
-        waitForIonicons()
-          .then(function () {
-            return loadScript(fallback);
-          })
-          .catch(function () {
-            return loadScript(fallback);
+        waitForIonicons().then(function () {
+          return loadScript(bundle).catch(function () {
+            return loadScript(
+              '/_expo/static/js/web/index-2f8d7196964f357b4ff80312c91a3fdf.js'
+            );
           });
+        });
       })();
     </script>
   </body>
