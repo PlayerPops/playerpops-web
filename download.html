@@ -20,6 +20,7 @@
               card:   '#151b26',
               border: '#1f2937',
               accent: '#22d3ee',
+              accent2:'#a78bfa',
               text:   '#f9fafb',
               muted:  '#6b7280',
             },
@@ -52,6 +53,9 @@
     }
     .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
     ion-icon { display: inline-block; vertical-align: middle; }
+    .boost-glow {
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.35), 0 0 6px rgba(249, 115, 22, 0.55);
+    }
   </style>
 </head>
 <body class="bg-pp-bg text-pp-text antialiased min-h-screen flex flex-col">
@@ -75,7 +79,7 @@
         <h1 class="text-center text-3xl font-extrabold tracking-tight">
           <span style="color: #22d3ee">P</span>laye<span style="color: #22d3ee">r</span> P<span style="color: #22d3ee">ops</span>
         </h1>
-        <div class="flex items-center justify-center mt-3 mb-6">
+        <div class="flex items-center justify-center mt-3 mb-4">
           <span class="inline-flex items-center gap-1.5 bg-pp-bg border border-pp-accent/60 rounded-full px-3 py-1">
             <span class="w-1.5 h-1.5 rounded-full bg-pp-accent pulse-dot"></span>
             <span class="text-[10px] font-extrabold text-pp-accent tracking-widest uppercase">
@@ -84,8 +88,18 @@
           </span>
         </div>
 
+        <!-- Welcome bonus banner -->
+        <div class="flex items-center justify-center mb-6">
+          <div class="inline-flex items-center gap-2 bg-pp-accent/10 border border-pp-accent/60 rounded-full px-3.5 py-1.5">
+            <ion-icon name="gift-outline" style="font-size: 14px; color: #22d3ee;"></ion-icon>
+            <span class="text-[11px] font-extrabold text-pp-text">
+              Get <span class="text-pp-accent">3,000 Pop Points ($PP)</span> when you sign up
+            </span>
+          </div>
+        </div>
+
         <!-- Feature Highlights (Monochrome Ionicons) -->
-        <div class="space-y-2 mb-7">
+        <div class="space-y-2 mb-4">
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
             <ion-icon name="basketball-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
             <span class="text-xs font-bold text-pp-text">Live NBA &amp; NFL Player Props</span>
@@ -95,12 +109,56 @@
             <span class="text-xs font-bold text-pp-text">Daily Tournaments</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <ion-icon name="layers-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
+            <span class="text-xs font-bold text-pp-text">Parlays — Stack 2+ Legs for Bigger Payouts</span>
+          </div>
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
             <ion-icon name="disc-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
             <span class="text-xs font-bold text-pp-text">2-Step &amp; 3-Step Phase Challenges</span>
           </div>
           <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
+            <ion-icon name="gift-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
+            <span class="text-xs font-bold text-pp-text">Player's Corner — Rewards, Tokens &amp; Promo Codes</span>
+          </div>
+          <div class="flex items-center gap-3 bg-pp-bg border border-pp-border rounded-xl px-3.5 py-2.5">
             <ion-icon name="flash-outline" style="font-size: 18px; color: #22d3ee;"></ion-icon>
             <span class="text-xs font-bold text-pp-text">Instant $PP Account Sync &amp; Referral Rewards</span>
+          </div>
+        </div>
+
+        <!-- Special Token Hype Box (Moonshot + Break The Bank with 200% emphasis) -->
+        <div class="bg-pp-bg border border-pp-accent/40 rounded-2xl p-3.5 mb-7">
+          <div class="flex items-center gap-2 mb-2">
+            <ion-icon name="sparkles-outline" style="font-size: 16px; color: #22d3ee;"></ion-icon>
+            <span class="text-[10px] font-extrabold tracking-widest uppercase text-pp-accent">
+              Special Tokens in Player's Corner
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <!-- Moonshot Token -->
+            <div class="bg-pp-card border border-pp-accent2/60 rounded-xl px-3 py-2.5">
+              <div class="flex items-center gap-1.5 mb-1">
+                <ion-icon name="rocket-outline" style="font-size: 14px; color: #a78bfa;"></ion-icon>
+                <span class="text-[10px] font-extrabold text-pp-accent2 uppercase">Moonshot Token</span>
+              </div>
+              <p class="text-[10px] text-pp-muted leading-snug">
+                No-Sweat Pick — full <span class="text-pp-text font-bold">$PP</span> stake refunded if it loses.
+              </p>
+            </div>
+
+            <!-- Break The Bank (+200% emphasized) -->
+            <div class="bg-pp-card border border-orange-400/70 rounded-xl px-3 py-2.5 boost-glow">
+              <div class="flex items-center gap-1.5 mb-1">
+                <ion-icon name="flash-outline" style="font-size: 14px; color: #f97316;"></ion-icon>
+                <span class="text-[10px] font-extrabold text-orange-400 uppercase">Break The Bank</span>
+              </div>
+              <p class="text-[10px] text-pp-muted leading-snug">
+                Payout boosts up to
+                <span class="text-orange-400 font-extrabold text-[11px]"> +200% (3× payout)</span>
+                on singles &amp; parlays.
+              </p>
+            </div>
           </div>
         </div>
 
