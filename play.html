@@ -3,55 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0B0F17" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Player Pops" />
     <title>Player Pops</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
-
-    <!-- Ionicons from CDN — works regardless of repo/vercel paths -->
-    <style>
-  @font-face {
-    font-family: 'Ionicons';
-    src: url('https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: block;
-  }
-  @font-face {
-    font-family: 'ionicons';
-    src: url('https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: block;
-  }
-</style>
-
     <style id="expo-reset">
-      html,
-      body {
+      html, body {
         height: 100%;
         margin: 0;
-        background-color: #0b0f17;
-      }
-      body {
+        background-color: #0B0F17;
         overflow: hidden;
         overscroll-behavior: none;
       }
       #root {
         display: flex;
         height: 100%;
-        width: 100%;
         flex: 1;
-        flex-direction: column;
-        background-color: #0b0f17;
       }
     </style>
   </head>
@@ -67,64 +38,43 @@
             });
         }
 
-        var cdnFont =
-          'https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/fonts/Ionicons.ttf';
-
-        // Force ANY Ionicons.ttf request Expo's JS makes to use CDN
-        var origFetch = window.fetch;
-        window.fetch = function (input, init) {
-          try {
-            var url = typeof input === 'string' ? input : input && input.url;
-            if (url && /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url)) {
-              return origFetch.call(this, cdnFont, init);
-            }
-          } catch (e) {}
-          return origFetch.apply(this, arguments);
-        };
-
-        var origOpen = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function (method, url) {
-          if (typeof url === 'string' && /Ionicons(\.[a-f0-9]+)?\.ttf/i.test(url)) {
-            arguments[1] = cdnFont;
-          }
-          return origOpen.apply(this, arguments);
-        };
-
         function loadScript(src) {
           return new Promise(function (resolve, reject) {
             var s = document.createElement('script');
             s.src = src;
             s.async = false;
             s.onload = resolve;
-            s.onerror = function () {
-              reject(new Error('failed ' + src));
-            };
+            s.onerror = function () { reject(new Error('failed ' + src)); };
             document.body.appendChild(s);
           });
         }
 
-        function waitForIonicons() {
-          if (document.fonts && document.fonts.load) {
-            return Promise.race([
-              document.fonts.load('16px Ionicons').catch(function () {}),
-              new Promise(function (resolve) {
-                setTimeout(resolve, 1500);
-              }),
-            ]);
-          }
-          return Promise.resolve();
-        }
-
-        var bundle =
-          '/_expo/static/js/web/index-91b879a80f81eaf50818fbe593fa5d0a.js';
-
-        waitForIonicons().then(function () {
-          return loadScript(bundle).catch(function () {
-            return loadScript(
-              '/_expo/static/js/web/index-2f8d7196964f357b4ff80312c91a3fdf.js'
-            );
+        // 1) Parse /play-index.html (renamed dist/index.html) to grab exact bundle path.
+        fetch('/play-index.html')
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .catch(function () { return ''; })
+          .then(function (html) {
+            var m = html && html.match(/src="([^"]*_expo\/static\/js\/web\/index-[a-f0-9]+\.js)"/);
+            var src = m ? m[1] : null;
+            if (src && src.charAt(0) === '/') return src;
+            if (src) return '/' + src.replace(/^\.?\//, '');
+            return null;
+          })
+          .then(function (src) {
+            if (src) return loadScript(src);
+            // 2) Fallback: list /_expo/static/js/web/ and match index-<hash>.js
+            return fetch('/_expo/static/js/web/')
+              .then(function (r) { return r.ok ? r.text() : ''; })
+              .catch(function () { return ''; })
+              .then(function (text) {
+                var m = text.match(/index-[a-f0-9]+\.js/);
+                if (!m) throw new Error('No web bundle found under /_expo/static/js/web/');
+                return loadScript('/_expo/static/js/web/' + m[0]);
+              });
+          })
+          .catch(function (e) {
+            console.error('Player Pops bundle load failed:', e && e.message);
           });
-        });
       })();
     </script>
   </body>
